@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layouts CSS – A B C D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <header class="site-header">
+        <span class="tag">CSS Grid</span>
+        <h1>Responsive Layout</h1>
+        <p class="subtitle">Redimensiona la ventana para ver los breakpoints</p>
+        <div class="breakpoint-label" id="bp-label">DESKTOP</div>
+    </header>
+
+    <main class="layout">
+        <div class="cell cell-a">A</div>
+        <div class="cell cell-b">B</div>
+        <div class="cell cell-c">C</div>
+        <div class="cell cell-d">D</div>
+    </main>
+
+    <script>
+        const label = document.getElementById('bp-label');
+        function updateLabel() {
+            const w = window.innerWidth;
+            if (w <= 600) label.textContent = 'MOBILE';
+            else if (w <= 960) label.textContent = 'TABLET';
+            else label.textContent = 'DESKTOP';
+        }
+        window.addEventListener('resize', updateLabel);
+        updateLabel();
+    </script>
+
+</body>
+
+</html>

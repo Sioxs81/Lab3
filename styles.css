@@ -1,0 +1,304 @@
+/* ──────────────────────────────────────────────
+   CSS Variables
+────────────────────────────────────────────── */
+:root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --border: #2a2a2a;
+    --accent-a: #e8ff47;
+    /* verde-lima */
+    --accent-b: #ff6b6b;
+    /* coral */
+    --accent-c: #47d4ff;
+    /* cian */
+    --accent-d: #b47aff;
+    /* violeta */
+    --text: #f0f0f0;
+    --muted: #555;
+    --gap: clamp(8px, 1.5vw, 16px);
+    --radius: 12px;
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+/* ──────────────────────────────────────────────
+   Reset
+────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(24px, 5vw, 60px) clamp(16px, 5vw, 48px);
+    gap: 40px;
+}
+
+/* ──────────────────────────────────────────────
+   Header
+────────────────────────────────────────────── */
+.site-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-a);
+    border: 1px solid var(--accent-a);
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+.site-header h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.subtitle {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+}
+
+.breakpoint-label {
+    margin-top: 6px;
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent-a);
+    padding: 4px 18px;
+    border-radius: 999px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ──────────────────────────────────────────────
+   Layout Container
+────────────────────────────────────────────── */
+.layout {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    gap: var(--gap);
+    min-height: 420px;
+
+    /* ── DESKTOP (default) ──
+     A  B  C
+     D  D  D
+  */
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+        "a b c"
+        "d d d";
+}
+
+/* ──────────────────────────────────────────────
+   Cells – shared styles
+────────────────────────────────────────────── */
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform 0.25s cubic-bezier(.22, 1, .36, 1),
+        box-shadow 0.25s cubic-bezier(.22, 1, .36, 1);
+}
+
+.cell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.cell:hover {
+    transform: translateY(-4px) scale(1.01);
+    z-index: 2;
+}
+
+.cell:hover::before {
+    opacity: 1;
+}
+
+/* ── Cell A ── */
+.cell-a {
+    grid-area: a;
+    background: color-mix(in srgb, var(--accent-a) 12%, var(--surface));
+    color: var(--accent-a);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-a) 30%, transparent);
+}
+
+.cell-a::before {
+    background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent-a) 20%, transparent), transparent 70%);
+}
+
+.cell-a:hover {
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--accent-a) 25%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--accent-a) 60%, transparent);
+}
+
+/* ── Cell B ── */
+.cell-b {
+    grid-area: b;
+    background: color-mix(in srgb, var(--accent-b) 12%, var(--surface));
+    color: var(--accent-b);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-b) 30%, transparent);
+}
+
+.cell-b::before {
+    background: radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--accent-b) 20%, transparent), transparent 70%);
+}
+
+.cell-b:hover {
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--accent-b) 25%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--accent-b) 60%, transparent);
+}
+
+/* ── Cell C ── */
+.cell-c {
+    grid-area: c;
+    background: color-mix(in srgb, var(--accent-c) 12%, var(--surface));
+    color: var(--accent-c);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-c) 30%, transparent);
+}
+
+.cell-c::before {
+    background: radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--accent-c) 20%, transparent), transparent 70%);
+}
+
+.cell-c:hover {
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--accent-c) 25%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--accent-c) 60%, transparent);
+}
+
+/* ── Cell D ── */
+.cell-d {
+    grid-area: d;
+    background: color-mix(in srgb, var(--accent-d) 12%, var(--surface));
+    color: var(--accent-d);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-d) 30%, transparent);
+}
+
+.cell-d::before {
+    background: radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent-d) 20%, transparent), transparent 70%);
+}
+
+.cell-d:hover {
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--accent-d) 25%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--accent-d) 60%, transparent);
+}
+
+/* ──────────────────────────────────────────────
+   TABLET  (≤ 960px)
+   A   D
+   B C D
+────────────────────────────────────────────── */
+@media (max-width: 960px) {
+    .layout {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        grid-template-areas:
+            "a a d"
+            "b c d";
+        min-height: 360px;
+    }
+
+    .breakpoint-label {
+        background: var(--accent-b);
+    }
+}
+
+/* ──────────────────────────────────────────────
+   MOBILE  (≤ 600px)
+   A
+   B
+   C
+   D
+────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, minmax(90px, 1fr));
+        grid-template-areas:
+            "a"
+            "b"
+            "c"
+            "d";
+        min-height: unset;
+    }
+
+    .cell {
+        min-height: 100px;
+    }
+
+    .breakpoint-label {
+        background: var(--accent-c);
+        color: #0d0d0d;
+    }
+}
+
+/* ──────────────────────────────────────────────
+   Entrada animada
+────────────────────────────────────────────── */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cell-a {
+    animation: fadeUp 0.5s cubic-bezier(.22, 1, .36, 1) 0.1s both;
+}
+
+.cell-b {
+    animation: fadeUp 0.5s cubic-bezier(.22, 1, .36, 1) 0.2s both;
+}
+
+.cell-c {
+    animation: fadeUp 0.5s cubic-bezier(.22, 1, .36, 1) 0.3s both;
+}
+
+.cell-d {
+    animation: fadeUp 0.5s cubic-bezier(.22, 1, .36, 1) 0.4s both;
+}
